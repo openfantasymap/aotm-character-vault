@@ -228,7 +228,7 @@ export async function nothingToSend({ actor }) {
 export async function conflictDialog({ actor, link, changed }) {
   return choose({
     title: L('Conflict.Title'),
-    width: 500,
+    width: 620,
     icon: 'fa-solid fa-code-merge',
     content: `<p class="aotm-vault-warning"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(L('Conflict.Intro', { name: actor.name, when: when(link.syncedAt) }))}</p>
       ${changed ? `<p>${esc(L('Conflict.Changed', { when: when(changed) }))}</p>` : ''}

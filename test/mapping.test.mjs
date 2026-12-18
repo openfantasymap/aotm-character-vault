@@ -47,7 +47,7 @@ test('a Foundry sheet of this system comes in as it is, without ids and foreign 
   for (const k of ['_id', 'aotm', 'game', 'folder', 'ownership', '_stats']) assert.ok(!(k in a), k);
   assert.equal(a.img, 'icons/svg/mystery-man.svg');
   assert.equal(a.prototypeToken.texture.src, 'icons/svg/mystery-man.svg');
-  assert.ok(!('actorLink' in a.prototypeToken));
+  assert.equal(a.prototypeToken.actorLink, true, 'a character keeps its linked token');
   assert.deepEqual(a.flags, { other: { keep: 1 } });
   assert.equal(a.items[0].img, 'https://example.org/a.png');
   assert.equal(a.items[1].img, 'icons/svg/item-bag.svg');
@@ -125,6 +125,12 @@ test('sending back a Roll20 sheet keeps it a Roll20 sheet and writes only the ma
   assert.equal(at('playbook').current, 'Cutter');
   assert.deepEqual(ex.changes.map((c) => c.label).sort(), ['Coin', 'Stress']);
   assert.equal(ex.data.attribs.length, dossier.attribs.length, 'no attributes made up');
+  assert.ok(!('system' in ex.data), 'nothing written outside the attributes');
+  // A value the sheet had no attribute for yet goes in a new attribute, never outside them.
+  actor.system.healing_clock = { value: 2 };
+  const ex2 = planExport(dossier, actor, { systemId: 'blades-in-the-dark' });
+  assert.equal(ex2.data.attribs.find((a) => a.name === 'healing_clock')?.current, '2');
+  assert.ok(!('system' in ex2.data));
   assert.equal(originOf(ex.data), 'roll20');
 });
 

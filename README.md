@@ -61,7 +61,7 @@ looks, deities…), and its Roll20/AOTM path layer (`sheet-paths.ts`), vendored 
 | `sta` | `sta1e` | stress, determination, reputation, attributes and disciplines |
 | `pf1` | `pf1e` | hit points (and temporary, nonlethal), money, XP, level, conditions, class, race, details |
 | `pf2e` | `pf2e` | hit points, hero and focus points, money, XP, level, the condition values, ancestry, background, class, details |
-| `CoC7` | `coc7` | hit points, sanity, luck, magic points, cash, the characteristics, skills, conditions, details |
+| `CoC7` | `coc7` | hit points, sanity, luck, magic points, cash, the characteristics, conditions, details (skills are items in Foundry: they stay in the dossier) |
 | `scum-and-villainy`, `mosh` | `snv`, `mothership1e` | their slot tables too |
 
 ## Sending back

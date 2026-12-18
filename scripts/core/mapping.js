@@ -115,6 +115,9 @@ export function sameValue(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/** A change from nothing to a default (an empty field that Foundry fills with 0): not worth listing. */
+const trivial = (from, to) => (from === undefined || from === null || from === '') && (to === 0 || to === '0' || to === false || to === '' || to === null);
+
 /** Whether a slot's conditions are Foundry status effects in this system (D&D 5e). */
 export const STATUS_SYSTEMS = new Set(['dnd5e']);
 const conditionKey = (field) => (field.slot && field.slot.startsWith('conditions.') ? field.slot.slice('conditions.'.length) : null);
@@ -193,7 +196,6 @@ export function foundryActorData(sheet, ctx) {
   if (!ctx.actorTypes?.includes(d.type)) d.type = defaultActorType(ctx.actorTypes);
   d.img = fixImg(d.img, ctx, 'actor');
   if (d.prototypeToken?.texture) d.prototypeToken.texture.src = fixImg(d.prototypeToken.texture.src || d.img, ctx, 'actor');
-  if (d.prototypeToken) delete d.prototypeToken.actorLink;
   d.items = (Array.isArray(d.items) ? d.items : []).filter((i) => !ctx.itemTypes || ctx.itemTypes.includes(i.type)).map((i) => cleanEmbedded(i, ctx, 'item'));
   d.effects = (Array.isArray(d.effects) ? d.effects : []).map((e) => cleanEmbedded(e, ctx, 'effect'));
   return d;
@@ -401,7 +403,7 @@ function exportFoundry(dossier, actor, ctx) {
     const from = getPath(dossier, f.path);
     const to = getPath(data, f.path);
     if (to === undefined && from === undefined) continue;
-    if (!sameValue(from, to) && typeof to !== 'object' && typeof from !== 'object') changes.push({ label: f.label, from, to });
+    if (!sameValue(from, to) && !trivial(from, to) && typeof to !== 'object' && typeof from !== 'object') changes.push({ label: f.label, from, to });
   }
   const other = leafDiff(dossier.system || {}, data.system || {}, 'system').filter((p) => !named.has(p));
   return { format: 'foundry', data, changes, unmapped: [], items: itemChanges(dossier, data), otherFields: other.length };
@@ -429,9 +431,10 @@ function exportMapped(dossier, actor, ruleset, ctx) {
       if (from !== undefined && from !== '' && from !== null && f.kind !== 'flag') unmapped.push({ label: f.label, why: 'derived' });
       continue;
     }
-    if (sameValue(from, to)) continue;
+    if (sameValue(from, to) || trivial(from, to)) continue;
     const t = writeTarget(table, data, f.path, to);
-    if (!t) { unmapped.push({ label: f.label, why: 'format' }); continue; }
+    // A Roll20 sheet keeps values in attributes only: a slot without one has no place there.
+    if (!t || (format === 'roll20' && !t.path.startsWith('@'))) { unmapped.push({ label: f.label, why: 'format' }); continue; }
     // Roll20 keeps text; a sheet that had text keeps text.
     const value = t.path.startsWith('@') ? t.value : typeof from === 'string' && typeof to === 'number' ? String(to) : t.value;
     if (setPath(data, t.path, value)) changes.push({ label: f.label, from, to });
