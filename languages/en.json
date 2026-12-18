@@ -1,0 +1,150 @@
+{
+  "AOTMVAULT": {
+    "Settings": {
+      "api": {
+        "Name": "AOTM API address",
+        "Hint": "Where AOTM's API answers (the default is AOTM's own site). It must accept calls from this Foundry: AOTM_BEARER_CORS_ORIGINS on the API server."
+      },
+      "issuer": {
+        "Name": "Sign-in provider",
+        "Hint": "The identity provider AOTM uses (Zitadel)."
+      },
+      "clientId": {
+        "Name": "AOTM application id",
+        "Hint": "AOTM's application at the sign-in provider: AOTM's API accepts its tokens. Tabula for Foundry VTT's sign-in is shared when it uses the same id."
+      }
+    },
+    "Dialog": {
+      "Cancel": "Cancel",
+      "Close": "Close",
+      "More": "… and {n} more"
+    },
+    "Format": {
+      "foundry": "Foundry sheet",
+      "roll20": "Roll20 sheet",
+      "aotm": "AOTM sheet"
+    },
+    "Error": {
+      "title": "AOTM cannot be reached",
+      "down": "Nothing answers at {url}. AOTM may be down, or not accept calls from this Foundry yet (its API needs AOTM_BEARER_CORS_ORIGINS). Check the address in the module settings, then try again.",
+      "timeout": "AOTM took too long to answer. Try again in a moment.",
+      "unauthorized": "AOTM did not accept the sign-in (it may have expired): sign in again.",
+      "forbidden": "AOTM says this dossier is not yours to read or change.",
+      "not_found": "AOTM has no such dossier (it may have been deleted).",
+      "server": "AOTM answered with an error (HTTP {status}).",
+      "signin": "Sign in to AOTM first.",
+      "not_api": "{url} answered, but not as AOTM's API: check the address in the module settings (it ends in /api)."
+    },
+    "SignIn": {
+      "Title": "Sign in to AOTM",
+      "SignedInAs": "Signed in as {user}.",
+      "Expired": "The sign-in of {user} has expired.",
+      "NotSignedIn": "Not signed in.",
+      "Intro": "Sign in with your AOTM account to see your dossiers. Three ways:",
+      "CodeTitle": "Sign in with a code",
+      "CodeHint": "approve a short code on any device; works for any Foundry address.",
+      "WindowTitle": "Sign-in window",
+      "WindowHint": "works when the sign-in application lists {url} as a redirect address.",
+      "PasteTitle": "Paste a token",
+      "PasteHint": "a token copied from AOTM's site.",
+      "PasteHelp": "Paste the sign-in token (it starts with eyJ). It stays in this browser only.",
+      "Use": "Use it",
+      "SignOut": "Sign out",
+      "CodeStep1": "1. Open this page, on this or another device:",
+      "CodeStep2": "2. Sign in with your AOTM account and enter this code:",
+      "Waiting": "Waiting for your approval…",
+      "Done": "Signed in as {user}.",
+      "Failed": "Sign-in failed: {why}.",
+      "DeviceOff": "Sign-in with a code needs the AOTM application to allow it (see the module's README); until then, paste a token.",
+      "Insecure": "This page is not served over https: use a code or paste a token."
+    },
+    "Tabula": {
+      "LinkedImport": "Tabula for Foundry VTT links this character to {names}: Tabula keeps them in step during play. The vault is for moving characters between worlds.",
+      "LinkedSend": "Tabula for Foundry VTT also links this actor (seat {seat}) and keeps it in step during play; sending it back writes the whole dossier now.",
+      "RowTitle": "Linked by Tabula for Foundry VTT"
+    },
+    "Import": {
+      "Title": "Import from AOTM",
+      "AlreadyLinked": "Already in this world: {names}.",
+      "UpdateActor": "Update {name}",
+      "OtherGame": "This dossier is for {game}, and this world plays {system}.",
+      "OtherSystem": "This is a Foundry sheet of another system ({system}); this world plays {here}.",
+      "NoMapping": "The vault has no mapping for {system} yet (it maps {list}).",
+      "NotesOffer": "You can make a \"notes only\" actor: its name and picture, with the dossier's raw values in its biography.",
+      "NotesOnly": "Notes-only actor",
+      "AsIs": "A Foundry sheet of {system}: it becomes an actor as it is (without the ids and the links to other worlds; missing pictures are replaced).",
+      "Mapped": "{n} values go through AOTM's slot table into the {system} actor:",
+      "Skipped": "These could not be placed:",
+      "Others": "{n} other Roll20 attributes have no place in the Foundry sheet; they stay in the dossier.",
+      "Hint": "The actor keeps a link to the dossier: \"Send back to AOTM\" in its sheet puts it back.",
+      "NewActor": "New actor",
+      "Done": "Imported {name} from AOTM.",
+      "DoneTitle": "Imported",
+      "Lost": "The system did not keep these as they came (it computes them itself):",
+      "OpenSheet": "Open the sheet",
+      "NotesDone": "Made the notes-only actor {name}.",
+      "Updated": "Updated {name} from its AOTM dossier.",
+      "Failed": "The import failed: {why}"
+    },
+    "Send": {
+      "Button": "Send back to AOTM",
+      "Title": "Send back to AOTM",
+      "NotLinked": "This actor is not linked to an AOTM dossier.",
+      "NotesOnly": "A notes-only actor has nothing to send back.",
+      "NoMapping": "This dossier ({game}) has no mapping to {system}: nothing can be sent back.",
+      "Done": "{name} is back in AOTM.",
+      "Intro": "{name} goes back to its dossier ({format}). What changes:",
+      "NoNamedChanges": "No named value changes.",
+      "OtherFields": "{n} other fields of the Foundry sheet change too.",
+      "ItemsAdded": "Items added: {list}",
+      "ItemsRemoved": "Items removed: {list}",
+      "KeepsFormat": "The dossier stays a {format}: only the values the slot table maps are written.",
+      "Derived": "Foundry computes these; the dossier keeps its own values:",
+      "FormatCannot": "A {format} cannot take these:",
+      "ItemsStay": "Items are not sent back to this format: the dossier keeps its own.",
+      "LastSync": "Last sync: {when}.",
+      "Send": "Send to AOTM",
+      "Nothing": "Nothing to send: {name}'s dossier already has these values."
+    },
+    "Conflict": {
+      "Title": "The dossier changed on AOTM",
+      "Intro": "{name}'s dossier changed on AOTM since it was last synced here ({when}).",
+      "Changed": "Last change on AOTM: {when}.",
+      "Mine": "Send mine anyway",
+      "MineHint": "AOTM's changes are replaced by this actor's values (you see them before sending).",
+      "Theirs": "Take AOTM's version",
+      "TheirsHint": "this actor gets the dossier's values; its own changes are lost.",
+      "Took": "{name} now has its AOTM dossier's values."
+    },
+    "Vault": {
+      "Title": "AOTM Vault",
+      "Button": "AOTM Vault",
+      "SignedInAs": "Signed in as {user}",
+      "NotSignedIn": "Not signed in to AOTM",
+      "Via": {
+        "dev": "(test server)",
+        "tabula": "(through Tabula for Foundry VTT)",
+        "own": ""
+      },
+      "Refresh": "Refresh",
+      "Retry": "Try again",
+      "NoMapping": "The vault has no mapping for {system}: dossiers can come in as notes-only actors, or as they are when they are Foundry sheets of {system}.",
+      "Loading": "Asking AOTM…",
+      "SignInFirst": "Sign in with your AOTM account to see your dossiers.",
+      "OnlyThisGame": "Only dossiers for {system}",
+      "Hidden": "{n} hidden",
+      "Empty": "No dossiers here. Make or import characters on AOTM first.",
+      "Name": "Name",
+      "Game": "Game",
+      "Party": "Party",
+      "Changed": "Last change",
+      "Here": "In this world",
+      "LinkedTitle": "Actors linked to this dossier",
+      "Import": "Import",
+      "Server": "AOTM: {api}",
+      "FitYes": "fits this world",
+      "FitNotes": "notes only",
+      "FitOther": "another game: notes only"
+    }
+  }
+}

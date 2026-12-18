@@ -1,0 +1,283 @@
+{
+ "name": "Tamsin Vael",
+ "type": "character",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "abilities": null,
+  "attributes": {
+   "hp": {
+    "value": 21,
+    "temp": 0
+   }
+  },
+  "build": {
+   "attributes": {
+    "boosts": {
+     "1": [
+      "dex",
+      "con",
+      "wis",
+      "str"
+     ]
+    }
+   }
+  },
+  "details": {
+   "level": {
+    "value": 2
+   },
+   "xp": {
+    "value": 340,
+    "min": 0,
+    "max": 1000
+   },
+   "deity": {
+    "value": "The Green Mother"
+   },
+   "age": {
+    "value": "31"
+   },
+   "keyability": {
+    "value": "dex"
+   }
+  },
+  "resources": {
+   "heroPoints": {
+    "value": 2,
+    "max": 3
+   },
+   "focus": {
+    "value": 1,
+    "max": 1
+   }
+  },
+  "skills": {
+   "acrobatics": {
+    "rank": 1
+   },
+   "athletics": {
+    "rank": 1
+   },
+   "stealth": {
+    "rank": 1
+   },
+   "nature": {
+    "rank": 1
+   },
+   "survival": {
+    "rank": 1
+   },
+   "arcana": {
+    "rank": 0
+   }
+  }
+ },
+ "items": [
+  {
+   "_id": "anc0000000000001",
+   "name": "Elf",
+   "type": "ancestry",
+   "system": {
+    "hp": 6,
+    "size": "med",
+    "speed": 30,
+    "boosts": {
+     "0": {
+      "value": [
+       "dex"
+      ]
+     },
+     "1": {
+      "value": [
+       "int"
+      ]
+     },
+     "2": {
+      "value": [
+       "str",
+       "dex",
+       "con",
+       "int",
+       "wis",
+       "cha"
+      ],
+      "selected": "wis"
+     }
+    },
+    "flaws": {
+     "0": {
+      "value": [
+       "con"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "_id": "bg00000000000001",
+   "name": "Herbalist",
+   "type": "background",
+   "system": {
+    "boosts": {
+     "0": {
+      "value": [
+       "con",
+       "wis"
+      ],
+      "selected": "wis"
+     },
+     "1": {
+      "value": [
+       "str",
+       "dex",
+       "con",
+       "int",
+       "wis",
+       "cha"
+      ],
+      "selected": "dex"
+     }
+    },
+    "trainedSkills": {
+     "value": [
+      "medicine"
+     ]
+    }
+   }
+  },
+  {
+   "_id": "cls0000000000001",
+   "name": "Ranger",
+   "type": "class",
+   "system": {
+    "hp": 10,
+    "keyAbility": {
+     "value": [
+      "str",
+      "dex"
+     ],
+     "selected": "dex"
+    },
+    "perception": 2,
+    "savingThrows": {
+     "fortitude": 2,
+     "reflex": 2,
+     "will": 1
+    },
+    "defenses": {
+     "unarmored": 1,
+     "light": 1,
+     "medium": 1,
+     "heavy": 0
+    },
+    "trainedSkills": {
+     "value": [
+      "nature",
+      "survival"
+     ],
+     "additional": 4
+    }
+   }
+  },
+  {
+   "_id": "her0000000000001",
+   "name": "Woodland Elf",
+   "type": "heritage",
+   "system": {}
+  },
+  {
+   "_id": "arm0000000000001",
+   "name": "Leather Armor",
+   "type": "armor",
+   "system": {
+    "category": "light",
+    "acBonus": 1,
+    "dexCap": 4,
+    "equipped": {
+     "carryType": "worn",
+     "inSlot": true
+    },
+    "quantity": 1
+   }
+  },
+  {
+   "_id": "wpn0000000000001",
+   "name": "Longbow",
+   "type": "weapon",
+   "system": {
+    "quantity": 1
+   }
+  },
+  {
+   "_id": "eqp0000000000001",
+   "name": "Rope",
+   "type": "equipment",
+   "system": {
+    "quantity": 1
+   }
+  },
+  {
+   "_id": "eqp0000000000002",
+   "name": "Bedroll",
+   "type": "equipment",
+   "system": {
+    "quantity": 1
+   }
+  },
+  {
+   "_id": "con0000000000001",
+   "name": "Rations",
+   "type": "consumable",
+   "system": {
+    "quantity": 4
+   }
+  },
+  {
+   "_id": "ft00000000000001",
+   "name": "Quiet Step",
+   "type": "feat",
+   "system": {}
+  },
+  {
+   "_id": "cn00000000000001",
+   "name": "Frightened",
+   "type": "condition",
+   "system": {
+    "slug": "frightened",
+    "value": {
+     "isValued": true,
+     "value": 1
+    }
+   }
+  },
+  {
+   "_id": "gp00000000000001",
+   "name": "Gold Pieces",
+   "type": "treasure",
+   "system": {
+    "quantity": 12,
+    "category": "coin",
+    "price": {
+     "value": {
+      "gp": 1
+     }
+    }
+   }
+  },
+  {
+   "_id": "sp00000000000001",
+   "name": "Silver Pieces",
+   "type": "treasure",
+   "system": {
+    "quantity": 8,
+    "category": "coin",
+    "price": {
+     "value": {
+      "sp": 1
+     }
+    }
+   }
+  }
+ ],
+ "game": "pf2e"
+}

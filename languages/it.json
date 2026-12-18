@@ -1,0 +1,150 @@
+{
+  "AOTMVAULT": {
+    "Settings": {
+      "api": {
+        "Name": "Indirizzo dell'API di AOTM",
+        "Hint": "Dove risponde l'API di AOTM (di base il sito di AOTM). Deve accettare le chiamate da questo Foundry: AOTM_BEARER_CORS_ORIGINS sul server dell'API."
+      },
+      "issuer": {
+        "Name": "Servizio di accesso",
+        "Hint": "Il servizio di identità usato da AOTM (Zitadel)."
+      },
+      "clientId": {
+        "Name": "Id dell'applicazione AOTM",
+        "Hint": "L'applicazione di AOTM presso il servizio di accesso: l'API di AOTM accetta i suoi token. L'accesso di Tabula for Foundry VTT è condiviso quando usa lo stesso id."
+      }
+    },
+    "Dialog": {
+      "Cancel": "Annulla",
+      "Close": "Chiudi",
+      "More": "… e altri {n}"
+    },
+    "Format": {
+      "foundry": "scheda Foundry",
+      "roll20": "scheda Roll20",
+      "aotm": "scheda AOTM"
+    },
+    "Error": {
+      "title": "AOTM non è raggiungibile",
+      "down": "Non risponde nulla a {url}. AOTM potrebbe essere giù, o non accettare ancora chiamate da questo Foundry (la sua API richiede AOTM_BEARER_CORS_ORIGINS). Controlla l'indirizzo nelle impostazioni del modulo e riprova.",
+      "timeout": "AOTM ci ha messo troppo a rispondere. Riprova tra un momento.",
+      "unauthorized": "AOTM non ha accettato l'accesso (potrebbe essere scaduto): accedi di nuovo.",
+      "forbidden": "Secondo AOTM questo dossier non è tuo da leggere o modificare.",
+      "not_found": "AOTM non ha questo dossier (forse è stato eliminato).",
+      "server": "AOTM ha risposto con un errore (HTTP {status}).",
+      "signin": "Prima accedi ad AOTM.",
+      "not_api": "{url} ha risposto, ma non come l'API di AOTM: controlla l'indirizzo nelle impostazioni del modulo (finisce con /api)."
+    },
+    "SignIn": {
+      "Title": "Accedi ad AOTM",
+      "SignedInAs": "Accesso come {user}.",
+      "Expired": "L'accesso di {user} è scaduto.",
+      "NotSignedIn": "Accesso non effettuato.",
+      "Intro": "Accedi con il tuo account AOTM per vedere i tuoi dossier. Tre modi:",
+      "CodeTitle": "Accedi con un codice",
+      "CodeHint": "approvi un codice breve su qualsiasi dispositivo; funziona per ogni indirizzo di Foundry.",
+      "WindowTitle": "Finestra di accesso",
+      "WindowHint": "funziona quando l'applicazione di accesso elenca {url} tra gli indirizzi di ritorno.",
+      "PasteTitle": "Incolla un token",
+      "PasteHint": "un token copiato dal sito di AOTM.",
+      "PasteHelp": "Incolla il token di accesso (comincia con eyJ). Resta solo in questo browser.",
+      "Use": "Usalo",
+      "SignOut": "Esci",
+      "CodeStep1": "1. Apri questa pagina, su questo o su un altro dispositivo:",
+      "CodeStep2": "2. Accedi con il tuo account AOTM e inserisci questo codice:",
+      "Waiting": "In attesa della tua approvazione…",
+      "Done": "Accesso come {user}.",
+      "Failed": "Accesso non riuscito: {why}.",
+      "DeviceOff": "L'accesso con un codice richiede che l'applicazione di AOTM lo consenta (vedi il README del modulo); fino ad allora, incolla un token.",
+      "Insecure": "Questa pagina non è servita in https: usa un codice o incolla un token."
+    },
+    "Tabula": {
+      "LinkedImport": "Tabula for Foundry VTT collega questo personaggio a {names}: Tabula li tiene allineati durante il gioco. Il caveau serve a spostare i personaggi tra i mondi.",
+      "LinkedSend": "Anche Tabula for Foundry VTT collega questo attore (posto {seat}) e lo tiene allineato durante il gioco; rimandarlo scrive ora l'intero dossier.",
+      "RowTitle": "Collegato da Tabula for Foundry VTT"
+    },
+    "Import": {
+      "Title": "Importa da AOTM",
+      "AlreadyLinked": "Già in questo mondo: {names}.",
+      "UpdateActor": "Aggiorna {name}",
+      "OtherGame": "Questo dossier è per {game}, e questo mondo gioca a {system}.",
+      "OtherSystem": "È una scheda Foundry di un altro sistema ({system}); questo mondo gioca a {here}.",
+      "NoMapping": "Il caveau non ha ancora una corrispondenza per {system} (gestisce {list}).",
+      "NotesOffer": "Puoi creare un attore \"solo note\": nome e immagine, con i valori grezzi del dossier nella biografia.",
+      "NotesOnly": "Attore solo note",
+      "AsIs": "Una scheda Foundry di {system}: diventa un attore così com'è (senza gli id e i collegamenti ad altri mondi; le immagini mancanti sono sostituite).",
+      "Mapped": "{n} valori passano per la tabella degli slot di AOTM nell'attore di {system}:",
+      "Skipped": "Questi non hanno trovato posto:",
+      "Others": "Altri {n} attributi Roll20 non hanno posto nella scheda Foundry; restano nel dossier.",
+      "Hint": "L'attore resta collegato al dossier: \"Rimanda ad AOTM\" nella sua scheda lo riporta indietro.",
+      "NewActor": "Nuovo attore",
+      "Done": "{name} importato da AOTM.",
+      "DoneTitle": "Importato",
+      "Lost": "Il sistema non ha tenuto questi valori così come sono arrivati (li calcola da sé):",
+      "OpenSheet": "Apri la scheda",
+      "NotesDone": "Creato l'attore solo note {name}.",
+      "Updated": "{name} aggiornato dal suo dossier AOTM.",
+      "Failed": "Importazione non riuscita: {why}"
+    },
+    "Send": {
+      "Button": "Rimanda ad AOTM",
+      "Title": "Rimanda ad AOTM",
+      "NotLinked": "Questo attore non è collegato a un dossier AOTM.",
+      "NotesOnly": "Un attore solo note non ha nulla da rimandare.",
+      "NoMapping": "Questo dossier ({game}) non ha corrispondenze con {system}: non si può rimandare nulla.",
+      "Done": "{name} è di nuovo su AOTM.",
+      "Intro": "{name} torna al suo dossier ({format}). Cosa cambia:",
+      "NoNamedChanges": "Nessun valore con nome cambia.",
+      "OtherFields": "Cambiano anche altri {n} campi della scheda Foundry.",
+      "ItemsAdded": "Oggetti aggiunti: {list}",
+      "ItemsRemoved": "Oggetti tolti: {list}",
+      "KeepsFormat": "Il dossier resta una {format}: si scrivono solo i valori che la tabella degli slot collega.",
+      "Derived": "Foundry calcola questi valori; il dossier tiene i suoi:",
+      "FormatCannot": "Una {format} non può accogliere questi:",
+      "ItemsStay": "Gli oggetti non tornano in questo formato: il dossier tiene i suoi.",
+      "LastSync": "Ultima sincronizzazione: {when}.",
+      "Send": "Manda ad AOTM",
+      "Nothing": "Niente da mandare: il dossier di {name} ha già questi valori."
+    },
+    "Conflict": {
+      "Title": "Il dossier è cambiato su AOTM",
+      "Intro": "Il dossier di {name} è cambiato su AOTM dall'ultima sincronizzazione qui ({when}).",
+      "Changed": "Ultima modifica su AOTM: {when}.",
+      "Mine": "Manda comunque il mio",
+      "MineHint": "le modifiche di AOTM sono sostituite dai valori di questo attore (li vedi prima di mandarli).",
+      "Theirs": "Prendi la versione di AOTM",
+      "TheirsHint": "questo attore prende i valori del dossier; le sue modifiche si perdono.",
+      "Took": "{name} ha ora i valori del suo dossier AOTM."
+    },
+    "Vault": {
+      "Title": "Caveau AOTM",
+      "Button": "Caveau AOTM",
+      "SignedInAs": "Accesso come {user}",
+      "NotSignedIn": "Accesso ad AOTM non effettuato",
+      "Via": {
+        "dev": "(server di prova)",
+        "tabula": "(tramite Tabula for Foundry VTT)",
+        "own": ""
+      },
+      "Refresh": "Aggiorna",
+      "Retry": "Riprova",
+      "NoMapping": "Il caveau non ha corrispondenze per {system}: i dossier possono entrare come attori solo note, o così come sono se sono schede Foundry di {system}.",
+      "Loading": "Chiedo ad AOTM…",
+      "SignInFirst": "Accedi con il tuo account AOTM per vedere i tuoi dossier.",
+      "OnlyThisGame": "Solo i dossier per {system}",
+      "Hidden": "{n} nascosti",
+      "Empty": "Nessun dossier. Crea o importa prima dei personaggi su AOTM.",
+      "Name": "Nome",
+      "Game": "Gioco",
+      "Party": "Gruppo",
+      "Changed": "Ultima modifica",
+      "Here": "In questo mondo",
+      "LinkedTitle": "Attori collegati a questo dossier",
+      "Import": "Importa",
+      "Server": "AOTM: {api}",
+      "FitYes": "adatto a questo mondo",
+      "FitNotes": "solo note",
+      "FitOther": "altro gioco: solo note"
+    }
+  }
+}

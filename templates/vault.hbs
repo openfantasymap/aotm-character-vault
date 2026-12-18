@@ -1,0 +1,66 @@
+<section class="aotm-vault-body">
+  <div class="aotm-vault-top">
+    {{#if who}}
+      <span class="aotm-vault-who"><i class="fa-solid fa-user-check"></i> {{localize "AOTMVAULT.Vault.SignedInAs" user=who.user}} <em>{{via}}</em></span>
+    {{else}}
+      <span class="aotm-vault-who"><i class="fa-solid fa-user-slash"></i> {{localize "AOTMVAULT.Vault.NotSignedIn"}}</span>
+    {{/if}}
+    <span class="aotm-vault-tools">
+      {{#if who}}
+        <button type="button" data-action="refresh"><i class="fa-solid fa-rotate-right"></i> {{localize "AOTMVAULT.Vault.Refresh"}}</button>
+        {{#unless (eq who.via "tabula")}}<button type="button" data-action="signOut"><i class="fa-solid fa-right-from-bracket"></i> {{localize "AOTMVAULT.SignIn.SignOut"}}</button>{{/unless}}
+      {{else}}
+        <button type="button" data-action="signIn"><i class="fa-solid fa-key"></i> {{localize "AOTMVAULT.SignIn.Title"}}</button>
+      {{/if}}
+    </span>
+  </div>
+
+  {{#if noMapping}}<p class="aotm-vault-note"><i class="fa-solid fa-circle-info"></i> {{localize "AOTMVAULT.Vault.NoMapping" system=system}}</p>{{/if}}
+
+  {{#if loading}}<p class="aotm-vault-hint"><i class="fa-solid fa-spinner fa-spin"></i> {{localize "AOTMVAULT.Vault.Loading"}}</p>{{/if}}
+
+  {{#if signedOut}}
+    <div class="aotm-vault-callout">
+      <p>{{localize "AOTMVAULT.Vault.SignInFirst"}}</p>
+      <button type="button" data-action="signIn"><i class="fa-solid fa-key"></i> {{localize "AOTMVAULT.SignIn.Title"}}</button>
+    </div>
+  {{/if}}
+
+  {{#if error}}
+    <div class="aotm-vault-down" role="alert">
+      <i class="fa-solid fa-plug-circle-xmark"></i>
+      <div><strong>{{localize "AOTMVAULT.Error.title"}}</strong><p>{{error}}</p>
+      <button type="button" data-action="refresh"><i class="fa-solid fa-rotate-right"></i> {{localize "AOTMVAULT.Vault.Retry"}}</button></div>
+    </div>
+  {{/if}}
+
+  {{#if who}}{{#unless loading}}{{#unless error}}
+    <label class="aotm-vault-filter"><input type="checkbox" data-action="toggleGame" {{checked only}}> {{localize "AOTMVAULT.Vault.OnlyThisGame" system=system}}{{#if hiddenCount}} <em>({{localize "AOTMVAULT.Vault.Hidden" n=hiddenCount}})</em>{{/if}}</label>
+    {{#if empty}}<p class="aotm-vault-hint">{{localize "AOTMVAULT.Vault.Empty"}}</p>{{/if}}
+    {{#if rows.length}}
+    <table class="aotm-vault-table">
+      <thead><tr>
+        <th>{{localize "AOTMVAULT.Vault.Name"}}</th><th>{{localize "AOTMVAULT.Vault.Game"}}</th><th>{{localize "AOTMVAULT.Vault.Party"}}</th><th>{{localize "AOTMVAULT.Vault.Changed"}}</th><th>{{localize "AOTMVAULT.Vault.Here"}}</th><th></th>
+      </tr></thead>
+      <tbody>
+      {{#each rows}}
+        <tr class="aotm-vault-row fit-{{fit}}">
+          <td><strong>{{name}}</strong>{{#if character_type}}<span class="aotm-vault-sub">{{character_type}}</span>{{/if}}</td>
+          <td>{{game_label}}<span class="aotm-vault-sub aotm-vault-fit">{{fitLabel}}</span></td>
+          <td>{{parties}}</td>
+          <td>{{changed}}</td>
+          <td>{{#if linked}}<span title="{{localize "AOTMVAULT.Vault.LinkedTitle"}}"><i class="fa-solid fa-link"></i> {{linked}}</span>{{/if}}
+              {{#if tabula}}<span class="aotm-vault-sub" title="{{localize "AOTMVAULT.Tabula.RowTitle"}}"><i class="fa-solid fa-people-group"></i> {{tabula}}</span>{{/if}}</td>
+          <td><button type="button" data-action="import" data-cid="{{id}}"><i class="fa-solid fa-file-import"></i> {{localize "AOTMVAULT.Vault.Import"}}</button></td>
+        </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+  {{/unless}}{{/unless}}{{/if}}
+
+  <footer class="aotm-vault-footer">
+    <span class="aotm-vault-hint">{{localize "AOTMVAULT.Vault.Server" api=api}}</span>
+    <button type="button" data-action="closeVault"><i class="fa-solid fa-xmark"></i> {{localize "AOTMVAULT.Dialog.Close"}}</button>
+  </footer>
+</section>

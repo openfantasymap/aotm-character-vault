@@ -1,0 +1,51 @@
+{
+  "id": "aotm-character-vault",
+  "title": "AOTM Character Vault",
+  "description": "Moves characters between Agents of the Multiverse (AOTM) and Foundry: list your AOTM dossiers in the Actors directory and import one as an actor of this world's system (Foundry, Roll20 or AOTM sheets, through AOTM's slot tables for D&D 5e, Blades in the Dark, Star Trek Adventures, Pathfinder 1e and 2e, Call of Cthulhu 7e, Scum and Villainy and Mothership); send it back when the session is over, in the dossier's own format, with a look at what changes first.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "FantasyMaps [OpenHistoryMap team]",
+      "url": "https://www.fantasymaps.org",
+      "discord": "sirmmo#0100"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "esmodules": [
+    "scripts/module.js"
+  ],
+  "styles": [
+    "styles/vault.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "languages/en.json"
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "languages/it.json"
+    }
+  ],
+  "relationships": {
+    "recommends": [
+      {
+        "id": "tabula-foundry",
+        "type": "module",
+        "reason": "Shares its AOTM sign-in, and keeps imported characters in step with AOTM during play."
+      }
+    ]
+  },
+  "url": "https://github.com/openfantasymap/aotm-character-vault",
+  "manifest": "https://github.com/openfantasymap/aotm-character-vault/releases/latest/download/module.json",
+  "download": "https://github.com/openfantasymap/aotm-character-vault/releases/latest/download/module.zip",
+  "bugs": "https://github.com/openfantasymap/aotm-character-vault/issues",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE"
+}

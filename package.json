@@ -1,0 +1,13 @@
+{
+  "name": "aotm-character-vault",
+  "version": "0.1.0",
+  "description": "AOTM Character Vault: characters between Agents of the Multiverse and Foundry VTT",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

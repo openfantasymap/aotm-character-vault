@@ -1,0 +1,30 @@
+/* AOTM Character Vault. No ad-like class names (ad-, -ad, banner, sponsor): ad blockers hide them. */
+.aotm-vault .window-content { padding: 0.5rem 0.75rem; }
+.aotm-vault-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.aotm-vault-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.aotm-vault-tools { display: flex; gap: 0.35rem; }
+.aotm-vault-tools button, .aotm-vault-callout button, .aotm-vault-down button, .aotm-vault-footer button, .aotm-vault-table button { width: auto; white-space: nowrap; line-height: 1.6; padding: 0 0.6rem; }
+.aotm-vault-who em { opacity: 0.75; margin-left: 0.25rem; }
+.aotm-vault-table { width: 100%; border-collapse: collapse; margin: 0; }
+.aotm-vault-table th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--color-border-light-primary, #999); }
+.aotm-vault-table td { vertical-align: top; padding: 0.3rem 0.25rem; }
+.aotm-vault-row.fit-other td:not(:last-child) { opacity: 0.7; }
+.aotm-vault-sub { display: block; font-size: 0.85em; opacity: 0.75; }
+.aotm-vault-fit { font-style: italic; }
+.aotm-vault-row.fit-mapped .aotm-vault-fit { color: #2e6b2e; }
+.aotm-vault-row.fit-other .aotm-vault-fit, .aotm-vault-row.fit-notes .aotm-vault-fit { color: #8a5a00; }
+.aotm-vault-filter { display: flex; align-items: center; gap: 0.35rem; }
+.aotm-vault-hint { opacity: 0.8; font-size: 0.9em; }
+.aotm-vault-note { border-left: 3px solid #4a6fa5; padding: 0.25rem 0.5rem; background: rgba(74, 111, 165, 0.08); }
+.aotm-vault-warning { border-left: 3px solid #b5651d; padding: 0.25rem 0.5rem; background: rgba(181, 101, 29, 0.1); }
+.aotm-vault-callout { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem; border: 1px dashed var(--color-border-light-primary, #999); }
+.aotm-vault-down { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.5rem; border-left: 3px solid #a33; background: rgba(170, 51, 51, 0.08); }
+.aotm-vault-down > i { font-size: 1.6em; color: #a33; }
+.aotm-vault-down p { margin: 0.25rem 0; }
+.aotm-vault-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-top: 1px solid var(--color-border-light-primary, #999); padding-top: 0.4rem; }
+.aotm-vault-dialog .aotm-vault-list { max-height: 14rem; overflow-y: auto; margin: 0.25rem 0 0.5rem; padding-left: 1.2rem; }
+.aotm-vault-dialog .aotm-vault-ways { padding-left: 1.2rem; }
+.aotm-vault-dialog .aotm-vault-big { font-size: 1.3em; text-align: center; }
+.aotm-vault-dialog .aotm-vault-usercode { font-family: monospace; letter-spacing: 0.15em; font-size: 1.8em; }
+.aotm-vault-dialog textarea { width: 100%; font-family: monospace; }
+.aotm-vault-open-button { flex: 0 0 100%; margin-top: 0.25rem; }
